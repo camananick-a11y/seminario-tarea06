@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Formulario para registrar o editar un distrito en el sistema GeoDistritos." />
+  <title>Nuevo Distrito — GeoDistritos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+
+<body>
+
+  <!-- Loading overlay -->
+  <div id="loading-overlay" class="loading-overlay" style="display:none">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Header  -->
+  <header class="app-header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon">GD</span>
+          <div>
+            <p class="logo-text">GeoDistritos</p>
+            <p class="logo-sub">Sistema de Gestion Municipal</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="app-main">
+    <div class="container">
+
+      <!-- Volver -->
+      <a href="/" class="back-link" id="back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M19 12H5" />
+          <path d="M12 19l-7-7 7-7" />
+        </svg>
+        Volver al listado
+      </a>
+
+      <!-- Formulario card -->
+      <div class="form-card">
+        <div class="form-card-header">
+          <h1 id="form-card-title" class="form-card-title">Nuevo Distrito</h1>
+          <p id="form-card-sub" class="form-card-sub">
+            Completa los campos para registrar un nuevo distrito
+          </p>
+        </div>
+
+        <form id="distrito-form" novalidate>
+
+          <div class="form-group">
+            <label for="nom_dis" class="form-label">Nombre del Distrito</label>
+            <input id="nom_dis" name="nom_dis" type="text" class="form-input" placeholder="Ej: Miraflores"
+              maxlength="100" autocomplete="off" required />
+            <p class="form-hint">Ingresa el nombre completo del distrito</p>
+          </div>
+
+          <div class="form-group">
+            <label for="cod_postal" class="form-label">Código Postal</label>
+            <input id="cod_postal" name="cod_postal" type="text" class="form-input" placeholder="Ej: PE15048"
+              maxlength="10" autocomplete="off" required />
+            <p class="form-hint">Código postal único del distrito</p>
+          </div>
+
+          <div class="form-actions">
+            <a href="/" class="btn btn-secondary" id="cancel-btn">
+              Cancelar
+            </a>
+            <button type="submit" id="submit-btn" class="btn btn-submit">
+              Guardar Distrito
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <script type="module" src="/src/pages/nuevo.js"></script>
+</body>
+
+</html>

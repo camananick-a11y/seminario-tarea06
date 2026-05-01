@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Sistema de gestión de distritos — consulta, busca y administra registros con paginación." />
+  <title>Gestión de Distritos — GeoDistritos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+
+<body>
+
+  <!-- Loading overlay -->
+  <div id="loading-overlay" class="loading-overlay" style="display:none">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Modal de confirmación -->
+  <div id="confirm-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2 id="modal-title" class="modal-title"></h2>
+      <p id="modal-subtitle" class="modal-subtitle"></p>
+      <div class="modal-actions">
+        <button id="modal-cancel" class="btn btn-secondary">Cancelar</button>
+        <button id="modal-confirm" class="btn btn-delete-confirm">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon">GD</span>
+          <div>
+            <p class="logo-text">GeoDistritos</p>
+            <p class="logo-sub">Sistema de Gestion Municipal</p>
+          </div>
+        </div>
+        <a href="/nuevo.html" id="btn-nuevo" class="btn btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          Nuevo Distrito
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Main ─────────────────────────────────────────────── -->
+  <main class="app-main">
+    <div class="container">
+
+      <!-- Título -->
+      <div class="page-header">
+        <h1 class="page-title">Distritos</h1>
+        <p class="page-subtitle">Consulta y administra los distritos registrados</p>
+      </div>
+
+      <!-- Barra de controles -->
+      <div class="controls-bar">
+        <div class="controls-left">
+          <div class="search-wrapper">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="M21 21l-4.35-4.35" />
+            </svg>
+            <input id="search-input" class="search-input" type="search"
+              placeholder="Buscar por ID, nombre o código postal…" autocomplete="off" aria-label="Buscar distritos" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla card -->
+      <div class="table-card">
+        <div class="table-header">
+          <span class="table-title">Registros</span>
+          <span id="total-info" class="total-badge">Cargando…</span>
+        </div>
+
+        <div style="overflow-x:auto">
+          <table class="data-table" id="tabla-distritos" aria-label="Tabla de distritos">
+            <thead>
+              <tr>
+                <th scope="col" style="width:80px">ID</th>
+                <th scope="col">Nombre del Distrito</th>
+                <th scope="col" style="width:160px">Código Postal</th>
+                <th scope="col" style="width:200px">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-body">
+              <tr>
+                <td colspan="4" class="empty-state">
+                  <p>Cargando datos...</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Paginación -->
+        <div class="pagination-wrapper">
+          <span id="pagination-info" class="pagination-info"></span>
+          <nav id="pagination" class="pagination" aria-label="Paginación"></nav>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script type="module" src="/src/pages/index.js"></script>
+</body>
+
+</html>
